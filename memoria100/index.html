@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoria 100</title>
+<meta name="description" content="Entrena tu memoria con las técnicas de los atletas de memoria: Sistema Mayor, palacio de la memoria y recuperación espaciada. En español, English, français, português e italiano. Por Adilco Tech Center, SL.">
+<meta property="og:title" content="Memoria 100 · Memory 100">
+<meta property="og:description" content="100 dígitos y 2 páginas al pie de la letra en 8 semanas. ES · EN · FR · PT · IT">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: entrenador serio y animoso, como un cuaderno de un campeonato de memoria
+   IDEA: el marcador de un campeonato de memoria: filas de dígitos, cajas, cronómetro
+   PICTURE: el propio entrenador en marcha (tablero de dígitos, tarjetas, texto con huecos)
+   COLOUR and TYPE: cobalto dominante, blanco, acento lima; Space Grotesk + Inter
+   LAYOUT: banda cobalto con título, idioma y pestañas; debajo una vista de trabajo a ancho completo */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0f1c);--ink:light-dark(#11131b,#eef0fa);--mut:light-dark(#5a6072,#a3a9c2);--line:light-dark(#e2e4ee,#262b44);--card:light-dark(#f3f4fa,#151a2e);--blue:light-dark(#2340ff,#5f78ff);--lime:#e4ff3c;--ok:light-dark(#08844a,#4fd18b);--bad:light-dark(#cc2238,#ff6b7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.small{font-size:14px}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}button.ok{background:var(--ok);border-color:var(--ok);color:#fff}button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+input,textarea,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--card);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.chip{min-height:40px;padding:0 12px;border-radius:999px;border:2px solid var(--line);font-size:15px}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.top h1{font-size:clamp(34px,5vw,52px);margin:0}
+.top p{margin:.3em 0 1.1em;max-width:62ch;color:#e6eaff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs a{color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.45);min-height:44px;display:inline-flex;align-items:center}
+.tabs a.on{background:var(--lime);color:#11131b;border-color:var(--lime)}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.brand .l{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand b{font:700 15px "Space Grotesk",sans-serif;background:var(--lime);color:#11131b;padding:3px 10px;border-radius:8px}
+.langs{display:flex;gap:4px;flex-wrap:wrap}
+.langs button{min-height:40px;padding:0 10px;border-radius:10px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:700 14px "Space Grotesk",sans-serif}
+.langs button.on{background:#fff;color:var(--blue);border-color:#fff}
+</style>
+<header class="top band"><div class="wrap">
+  <div class="brand"><div class="l"><h1 data-t="app">Memoria 100</h1><b data-t="badge"></b></div>
+    <div class="langs" id="langs" role="group" aria-label="Idioma / Language"></div></div>
+  <p data-t="lead"></p>
+  <nav class="tabs">
+    <a href="#plan" data-t="tab_plan"></a><a href="#reglas" data-t="tab_rules"></a><a href="#codigo" data-t="tab_code"></a><a href="#numeros" data-t="tab_num"></a><a href="#palacio" data-t="tab_pal"></a><a href="#texto" data-t="tab_txt"></a><a href="#guia" data-t="tab_guide"></a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOY -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border-radius:16px;padding:14px 16px}.stat b{display:block;font:700 clamp(28px,4vw,40px)/1 "Space Grotesk",sans-serif}.stat span{font-size:14px;color:var(--mut)}
+.today{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+@media(max-width:800px){.today{grid-template-columns:minmax(0,1fr)}}
+.tasks{list-style:none;padding:0;margin:0}.tasks li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}.tasks li a{color:var(--blue);font-weight:600}
+.wk{font:700 15px "Space Grotesk",sans-serif;color:var(--blue)}
+tr.cur td{background:color-mix(in srgb,var(--lime) 35%,transparent)}
+</style>
+<section class="view band" id="v-plan"><div class="wrap">
+  <div class="today">
+    <div class="card"><div class="wk" id="pWeek"></div><h2 id="pPhase"></h2><ul class="tasks" id="pTasks"></ul><p class="small mut" id="pGoal"></p></div>
+    <div class="card"><h3 data-t="how_t"></h3><p class="small" data-t="how_p"></p><p class="small mut" data-t="how_note"></p><div class="row"><button id="pReset" data-t="start_plan"></button></div></div>
+  </div>
+  <div id="pWarn" hidden class="card" style="margin-top:16px;border:2px solid var(--bad)"><b style="color:var(--bad)" data-t="warn_b"></b> <span class="small" data-t="warn_s"></span></div>
+  <div class="stats" id="pStats"></div>
+  <div class="today" style="margin-bottom:22px">
+    <div class="card"><h3 data-t="tbest_t"></h3><div class="bars" id="pText"></div><p class="small mut" data-t="tbest_note"></p></div>
+    <div class="card"><h3 data-t="last_t"></h3><ul class="tasks" id="pLog"></ul></div>
+  </div>
+  <h3 data-t="plan_t"></h3>
+  <table class="stack"><thead><tr><th data-t="th_week"></th><th data-t="th_phase"></th><th data-t="th_what"></th><th data-t="th_goal"></th></tr></thead><tbody id="pTable"></tbody></table>
+</div></section>
+
+<!-- REGLAS -->
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rules.hid{visibility:hidden}
+.rule{background:var(--card);border-radius:14px;padding:12px 14px}
+.rule b{font:700 44px/1 "Space Grotesk",sans-serif;color:var(--blue)}
+.rule .s{font:700 20px/1.2 "Space Grotesk",sans-serif;margin:6px 0 4px}
+.rule .t{font-size:14px;color:var(--mut);line-height:1.35}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:440px;margin:14px auto 0}
+.pad button{font:700 26px "Space Grotesk",sans-serif;min-height:58px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:14px}
+.opts button{font:600 15px Inter,sans-serif;padding:8px;min-height:52px;line-height:1.25}
+.pad button.good,.opts button.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.pad button.wrong,.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+#rFb{font-size:clamp(17px,2.4vw,22px);min-height:1.5em}
+.wbox{display:flex;gap:8px;max-width:560px;margin:14px auto 0}
+.wbox input{font:600 28px "Space Grotesk",sans-serif;min-height:72px;text-align:center;border-width:3px;border-color:var(--blue);flex:1}
+.wbox input:disabled{opacity:.6}.wbox button{min-height:72px}
+.wnote{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+</style>
+<section class="view band" id="v-reglas" hidden><div class="wrap">
+  <h2 data-t="r_title"></h2>
+  <p class="mut" data-t="r_intro"></p>
+  <div class="row" style="margin-bottom:10px"><button class="chip" id="rHide"></button></div>
+  <div class="rules" id="rCards"></div>
+  <div class="card" style="margin-top:20px">
+    <h3 data-t="exam"></h3>
+    <div class="row"><button class="chip" data-rm="d2s" data-t="m_d2s"></button><button class="chip" data-rm="s2d" data-t="m_s2d"></button><button class="chip" data-rm="w2n" data-t="m_w2n"></button><button class="chip on" data-rm="mix" data-t="m_mix"></button></div>
+    <div class="row" style="margin-top:10px"><span class="small mut" data-t="answer_by"></span><button class="chip" data-ri="write" data-t="by_write"></button><button class="chip" data-ri="btn" data-t="by_btn"></button></div>
+    <div class="flash" style="margin-top:12px"><div class="q" id="rQ">--</div><div class="a show" id="rFb">&nbsp;</div></div>
+    <div id="rAns"></div>
+    <div style="margin-top:18px"><div class="row" style="justify-content:space-between"><span class="small"><b id="rStreak">0</b> <span data-t="streak_of"></span> <b id="rBest">0</b></span><span class="small" id="rDone"></span></div><div class="meter"><i id="rMeter"></i></div></div>
+  </div>
+  <p class="small mut" data-t="r_tip"></p>
+</div></section>
+
+<!-- CODIGO -->
+<style>
+.code{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+@media(max-width:800px){.code{grid-template-columns:minmax(0,1fr)}}
+.flash{text-align:center;padding:28px 16px;border-radius:18px;background:var(--blue);color:#fff}
+.flash .q{font:700 clamp(64px,12vw,120px)/1 "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.flash .a{font:700 clamp(26px,4vw,40px) "Space Grotesk",sans-serif;min-height:1.4em;color:var(--lime);visibility:hidden}.flash .a.show{visibility:visible}
+.bars .b{display:grid;grid-template-columns:7em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars i{display:block;height:14px;border-radius:7px;background:var(--blue)}.bars i.full{background:var(--ok)}
+.key td:first-child{font:700 22px "Space Grotesk",sans-serif;width:2em}
+.alts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.alts button{min-height:38px;padding:0 12px;border-radius:999px;border:2px solid var(--line);font:500 15px Inter,sans-serif}
+.alts button.me{background:var(--blue);border-color:var(--blue);color:#fff}
+.altgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:12px}.altgrid>div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.altgrid b{font:700 22px "Space Grotesk",sans-serif}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:12px}.wgrid label{display:flex;gap:6px;align-items:center;font:700 15px "Space Grotesk",sans-serif}
+</style>
+<section class="view band" id="v-codigo" hidden><div class="wrap">
+  <h2 data-t="c_title"></h2>
+  <p class="mut" data-h="c_intro"></p>
+  <div class="code">
+    <div>
+      <div class="row" style="margin-bottom:12px"><button class="chip on" data-cm="n2w" data-t="n2w"></button><button class="chip" data-cm="w2n" data-t="w2n"></button></div>
+      <div class="flash"><div class="q" id="cQ">--</div><div class="a" id="cA">.</div></div>
+      <form class="wbox" id="cForm" autocomplete="off"><input id="cIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-ta="your_ans"><button class="pri" data-t="check"></button></form>
+      <p class="wnote" data-t="c_note1"></p>
+      <div class="row" style="justify-content:center;margin-top:14px"><button id="cRev" data-t="just_show"></button><span id="cGrade" class="row" hidden><button class="bad" id="cNo" data-t="failed"></button><button class="ok" id="cYes" data-t="got_it"></button></span></div>
+      <div class="card" id="cLast" hidden style="margin-top:14px;background:var(--bg);border:2px solid var(--line)"></div>
+      <p class="small mut" style="text-align:center"><span data-t="c_note2"></span> <span id="cAvg"></span></p>
+    </div>
+    <div class="card"><h3 data-t="boxes_t"></h3><div class="bars" id="cBars"></div><p class="small mut" data-t="boxes_note"></p></div>
+  </div>
+  <div class="today" style="margin-top:22px">
+    <div><h3 data-t="key_t"></h3><table class="key"><tbody id="cKey"></tbody></table><p class="small mut" data-t="key_note"></p></div>
+    <div><h3 data-t="tips_t"></h3><p class="small" data-t="tips_p"></p></div>
+  </div>
+  <details class="card" style="margin-top:18px" id="cAltBox"><summary><b data-t="alt_t"></b> <span class="small mut" data-t="alt_sub"></span></summary><div class="altgrid" id="cAlt"></div></details>
+  <details class="card" style="margin-top:12px"><summary><b data-t="edit_t"></b></summary><div class="wgrid" id="cEdit"></div><div class="row" style="margin-top:12px"><button id="cRestore" data-t="restore"></button></div></details>
+</div></section>
+
+<!-- NUMEROS -->
+<style>
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:14px 0}
+.ng{background:var(--card);border-radius:12px;padding:10px 8px;text-align:center}
+.ng .d{font:700 30px/1.1 "Space Grotesk",sans-serif;letter-spacing:.06em}.ng .w{font-size:13px;color:var(--mut)}.ng .l{font-size:12px;color:var(--blue);font-weight:600}
+#nNotes{font:500 22px/1.5 Inter,sans-serif;min-height:260px;border-width:3px;border-color:var(--blue);resize:vertical}
+.timer{font:700 clamp(30px,5vw,44px) "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.cmp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cg{background:var(--bg);border-radius:10px;padding:6px 8px}.cl{font-size:12px;color:var(--blue);font-weight:600;margin-bottom:2px}.cr{display:flex;gap:2px}
+.c{display:flex;flex-direction:column;align-items:center;min-width:1.35em;font:700 24px/1.15 "Space Grotesk",sans-serif;border-radius:6px;padding:2px 3px}.c i{font-style:normal;font-size:18px;color:var(--mut)}.c.o b{color:var(--ok)}.c.x{background:var(--bad);color:#fff}.c.x i{color:#fff}.c.ins{border:2px dashed var(--bad)}.c.ins b,.c.ins i{color:var(--bad)}
+.lvl small{font-weight:400;opacity:.75;margin-left:4px}
+</style>
+<section class="view band" id="v-numeros" hidden><div class="wrap">
+  <h2 data-t="n_title"></h2>
+  <div class="row lvl" id="nLev"></div>
+  <div class="row" style="margin:12px 0"><label class="row small"><input type="checkbox" id="nShowW" style="width:22px;height:22px"> <span data-t="show_w"></span></label><label class="row small"><input type="checkbox" id="nShowL" checked style="width:22px;height:22px"> <span data-t="show_l"></span></label><label class="row small"><input type="checkbox" id="nWrite" checked style="width:22px;height:22px"> <span data-t="take_notes"></span></label></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><div class="timer" id="nTime">0:00</div><div class="row"><button class="pri" id="nGo" data-t="start"></button><button id="nDone" hidden></button></div></div>
+    <p class="small mut" data-t="n_hint"></p>
+    <div class="ngrid" id="nGrid"></div>
+    <div id="nNotesBox" hidden><label for="nNotes"><b data-t="notes_l"></b> <span class="small mut" data-t="notes_sub"></span></label><textarea id="nNotes" rows="8" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-tp="notes_ph"></textarea></div>
+    <div id="nRec" hidden><label for="nIn"><b data-t="rec_l"></b> <span class="mut small" id="nCount"></span></label><textarea id="nIn" rows="3" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false"></textarea><div id="nRead" style="font:600 18px Space Grotesk,sans-serif;letter-spacing:.05em;margin-top:6px;color:var(--mut)"></div><div class="row" style="margin-top:10px"><button class="pri" id="nCheck" data-t="correct"></button></div></div>
+    <div id="nRes"></div>
+  </div>
+</div></section>
+
+<!-- PALACIO -->
+<style>.pal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}@media(max-width:800px){.pal{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="view band" id="v-palacio" hidden><div class="wrap">
+  <h2 data-t="l_title"></h2>
+  <p class="mut" data-t="l_intro"></p>
+  <div class="pal">
+    <div><label for="lIn"><b data-t="l_label"></b> <span class="small mut" id="lCount"></span></label><textarea id="lIn" rows="16"></textarea><p class="small mut" data-t="l_example"></p></div>
+    <div class="card"><h3 data-t="l_review"></h3><div class="row" style="margin-bottom:12px"><button class="chip on" data-lm="num" data-t="by_num"></button><button class="chip" data-lm="next" data-t="what_next"></button></div>
+      <div class="flash"><div class="q" id="lQ" style="font-size:clamp(28px,5vw,44px)">--</div><div class="a" id="lA">.</div></div>
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="pri" id="lRev" data-t="show"></button><button id="lNext" data-t="next"></button></div>
+      <p class="small mut" data-t="l_tip"></p></div>
+  </div>
+</div></section>
+
+<!-- TEXTO -->
+<style>
+.tx{font-size:18px;line-height:1.85;max-width:70ch}
+.gap{display:inline-block;min-width:3ch;border:0;border-bottom:2px solid var(--blue);background:transparent;color:transparent;padding:0;min-height:auto;border-radius:0;font:inherit;cursor:pointer}
+.gap.show{color:var(--blue)}
+.dw.o{color:var(--ok)}.dw.x{color:var(--bad);text-decoration:line-through}
+.chunks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chunks button{min-width:44px;padding:0 8px;line-height:1.1}.chunks button.m{border-color:var(--ok);color:var(--ok)}.chunks button small{display:block;font-size:11px;font-weight:400;line-height:1}.chunks button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+<section class="view band" id="v-texto" hidden><div class="wrap">
+  <h2 data-t="t_title"></h2>
+  <p class="mut" data-t="t_intro"></p>
+  <div class="small mut" data-t="phrase_l"></div><div class="chunks" id="tChunks"></div>
+  <div class="row"><button class="chip on" data-ts="one" data-t="only_this"></button><button class="chip" data-ts="all" data-t="from_start"></button></div>
+  <div class="row" style="margin:12px 0"><button class="chip on" data-tm="leer" data-t="tm_read"></button><button class="chip" data-tm="ini" data-t="tm_ini"></button><button class="chip" data-tm="gap" data-t="tm_gap"></button><button class="chip" data-tm="rec" data-t="tm_rec"></button></div>
+  <div class="row" id="tGapRow" hidden><span class="small mut" data-t="hide_l"></span><button class="chip" data-g="25">25 %</button><button class="chip on" data-g="50">50 %</button><button class="chip" data-g="75">75 %</button><button class="chip" data-g="100">100 %</button><button id="tNew" data-t="new_round"></button></div>
+  <div class="card" style="margin-top:12px"><div class="tx" id="tView"></div>
+    <div id="tRec" hidden><textarea id="tIn" rows="6" data-tp="t_ph"></textarea><div class="row" style="margin-top:10px"><button class="pri" id="tCheck" data-t="correct"></button></div><div class="tx" id="tRes" style="margin-top:12px"></div></div>
+  </div>
+  <details class="card" style="margin-top:18px"><summary><b data-t="own_t"></b></summary><p class="small mut" data-t="own_note"></p><textarea id="tSrc" rows="10"></textarea><div class="row" style="margin-top:10px"><button class="pri" id="tSave" data-t="save_text"></button><button id="tDef" data-t="back_ex"></button></div></details>
+  <p class="small mut" data-t="t_spaced"></p>
+</div></section>
+
+<!-- GUIA -->
+<style>.guide{max-width:880px}.guide h3{margin-top:1.6em}.guide li{margin:.4em 0}.ev{font:600 13px Inter,sans-serif;padding:2px 8px;border-radius:6px;white-space:nowrap}.e3{background:var(--ok);color:#fff}.e2{background:var(--lime);color:#11131b}.e1{background:var(--line)}.e0{background:var(--bad);color:#fff}.guide a{color:var(--blue)}</style>
+<section class="view band" id="v-guia" hidden><div class="wrap guide" id="gBody"></div></section>
+</main>
+
+<!-- ADILCO -->
+<style>
+.promo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;text-decoration:none;color:#fff;background:#11131b;border-radius:18px;padding:16px 20px;margin:0 auto;max-width:1240px}
+.promo .logo{width:44px;height:44px;border-radius:12px;background:var(--lime);color:#11131b;display:grid;place-items:center;font:700 24px "Space Grotesk",sans-serif;flex:none}
+.promo b{display:block;font:700 18px "Space Grotesk",sans-serif}.promo small{color:#c8ccdc;font-size:14px}
+.promo .arrow{margin-inline-start:auto;font-weight:600;color:var(--lime)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:18px 16px 40px}footer a{color:var(--blue)}
+</style>
+<div class="band" style="padding-top:0">
+  <a class="promo" href="https://adilcotech.com" target="_blank" rel="noopener">
+    <span class="logo" aria-hidden="true">A</span>
+    <span><b>Adilco Tech Center, SL</b><small data-t="promo_sub"></small></span>
+    <span class="arrow">adilcotech.com →</span>
+  </a>
+</div>
+<footer><span data-t="made_by"></span> · <a href="https://jrubioadies.github.io/juegos/" data-t="more_games"></a> · <a href="https://github.com/jrubioadies/jrubioadies.github.io/tree/main/memoria100" data-t="source"></a></footer>
+
+<script src="lang/es.js"></script>
+<script src="lang/en.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/pt.js"></script>
+<script src="lang/it.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
