@@ -15,7 +15,7 @@ Juego para adultos (+18) en el navegador del móvil, **por parejas** (de 1 a 3 p
 | Brindis | Bebe todo el mundo |
 | Todos | Una acción que hacéis todos a la vez (besar a tu pareja, enseñar una parte del cuerpo, quitaros una prenda…) |
 
-En Ajustes → «Vuestras cartas» podéis escribir retos y verdades propios (con el nombre de la pareja, el nivel desde el que salen y la opción de que solo salgan por parejas). Se guardan solo en el dispositivo y salen más a menudo que las del juego.
+En Ajustes → «Vuestras cartas» podéis escribir retos y verdades propios (con el nombre de la pareja, el nivel desde el que salen y la opción de que solo salgan por parejas). Se guardan solo en el dispositivo y salen más a menudo que las del juego. Se pueden pegar muchas de golpe (una por línea), editar, borrar todas, y guardar en un archivo o cargarlo para pasarlas a otro móvil (vale el archivo del juego o un texto con una carta por línea).
 
 Las cartas con tiempo («durante 20 segundos», «un minuto»…) traen un contador: se toca para empezar, se puede pausar y pita en los tres últimos segundos y al terminar.
 

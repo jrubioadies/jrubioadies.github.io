@@ -192,6 +192,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .mc button{flex:none;width:32px;height:32px;border:0;border-radius:9px;background:var(--card2);color:var(--muted);font:700 16px var(--body);cursor:pointer}
 textarea.inp{resize:vertical;min-height:76px;font-size:15.5px;line-height:1.4}
 #misIns{align-self:flex-start}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mhead .lab{margin:0}
+.mcount{font-size:12.5px;color:var(--muted);font-weight:700}
+.mlist{max-height:300px;overflow:auto;overscroll-behavior:contain}
+.mc .mb{display:flex;gap:6px;flex:none}
+.mtools{display:flex;flex-wrap:wrap;gap:8px}
+.mtools .btn{flex:1 1 auto}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.4;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--reto);flex:none;margin:0}
 /* contador para los retos con tiempo */
@@ -282,15 +289,17 @@ h1{white-space:nowrap}h1 small{white-space:normal}#cfg{white-space:nowrap;flex:n
       <div class="seg" id="pen"><button data-v="trago" data-t="pen_trago"></button><button data-v="chupito" data-t="pen_chupito"></button><button data-v="sin" data-t="pen_sin"></button></div>
     </div>
     <div class="box mis" id="misBox">
-      <p class="lab" data-t="mis_lab"></p>
+      <div class="mhead"><p class="lab" data-t="mis_lab"></p><span class="mcount" id="misN"></span></div>
       <p class="mnote" data-t="mis_note"></p>
       <div class="mlist" id="misList"></div>
-      <textarea class="inp" id="misT" rows="3" maxlength="220" data-tp="mis_ph"></textarea>
+      <textarea class="inp" id="misT" rows="3" maxlength="20000" data-tp="mis_ph"></textarea>
       <button class="btn sm ghost" id="misIns" type="button" data-t="mis_ins"></button>
       <div class="seg" id="misK"><button data-v="reto" data-tl="reto"></button><button data-v="verdad" data-tl="verdad"></button></div>
-      <div class="seg" id="misL"><button data-v="1" data-t="misL1"></button><button data-v="2" data-t="misL2"></button><button data-v="3" data-t="misL3"></button></div>
+      <div class="seg" id="misL"><button data-v="1" data-t="misL1"></button><button data-v="2" data-t="misL2"></button><button data-v="3" data-t="misL3"></button><button data-v="4" data-t="misL4"></button></div>
       <label class="chk"><input type="checkbox" id="misP" checked> <span data-t="mis_only"></span></label>
-      <button class="btn main" id="misAdd" type="button" data-t="mis_add"></button>
+      <button class="btn main" id="misAdd" type="button"></button>
+      <div class="mtools"><button class="btn sm ghost" id="misExp" type="button" data-t="mis_export"></button><button class="btn sm ghost" id="misImp" type="button" data-t="mis_import"></button><button class="btn sm ghost" id="misClr" type="button" data-t="mis_clear"></button></div>
+      <input type="file" id="misFile" accept=".json,.txt,application/json,text/plain" hidden>
     </div>
     <p class="err" id="serr"></p>
     <div class="acts" id="sacts"><button class="btn ghost" id="scancel" data-t="cancel"></button><button class="btn main" id="sgo"></button></div>
@@ -765,22 +774,73 @@ $('sgo').onclick=()=>{
   save();$('setup').hidden=true;ui();
 };
 
-// ---------- vuestras cartas: alta, lista y borrado ----------
+// ---------- vuestras cartas: alta (una por línea), edición, archivo y borrado ----------
 let MD={k:'reto',lv:3};
+const clean=t=>String(t).replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,220);
+// cada línea del cuadro es una carta; se ignoran viñetas y numeración al principio de la línea
+const linesOf=v=>v.split(/\r?\n/).map(x=>clean(x.replace(/^\s*(?:[-*•·]|\d+[.)])\s+/,''))).filter(x=>x.length>=3);
+const isDup=(t,k)=>MIS.some(c=>c.k===k&&c.t.toLowerCase()===t.toLowerCase());
+function addMany(list){let n=0,dup=0;for(const c of list){if(isDup(c.t,c.k)){dup++;continue}MIS.push(c);n++}if(n)saveMis();return [n,dup]}
+function misLabel(){const n=linesOf($('misT').value).length;$('misAdd').textContent=n>1?T('mis_add_n',n):T('mis_add')}
 function renderMis(){
-  seg('misK',MD.k);seg('misL',MD.lv);
-  $('misList').innerHTML=MIS.map((c,i)=>`<div class="mc"><div>${esc(c.t).replace(TOK,m=>'<mark>'+m+'</mark>')}<small>${L.lab[c.k]} · ${T('misL'+c.lv)}${c.pareja?' · '+T('mis_only_tag'):''}</small></div><button data-del="${i}" aria-label="${esc(T('mis_del'))}">×</button></div>`).join('');
+  seg('misK',MD.k);seg('misL',MD.lv);misLabel();
+  $('misN').textContent=!MIS.length?'':MIS.length===1?T('mis_count1'):T('mis_count',MIS.length);
+  $('misExp').disabled=$('misClr').disabled=!MIS.length;
+  $('misList').innerHTML=MIS.map((c,i)=>`<div class="mc"><div>${esc(c.t).replace(TOK,m=>'<mark>'+m+'</mark>')}<small>${L.lab[c.k]} · ${T('misL'+c.lv)}${c.pareja?' · '+T('mis_only_tag'):''}</small></div><span class="mb"><button data-edit="${i}" aria-label="${esc(T('mis_edit'))}">✎</button><button data-del="${i}" aria-label="${esc(T('mis_del'))}">×</button></span></div>`).join('');
 }
 $('misK').onclick=e=>{const b=e.target.closest('button');if(b){MD.k=b.dataset.v;renderMis()}};
 $('misL').onclick=e=>{const b=e.target.closest('button');if(b){MD.lv=+b.dataset.v;renderMis()}};
-$('misIns').onclick=()=>{const t=$('misT');t.focus();try{t.setRangeText(L.token,t.selectionStart,t.selectionEnd,'end')}catch(e){t.value+=L.token}};
+$('misT').oninput=misLabel;
+$('misIns').onclick=()=>{const t=$('misT');t.focus();try{t.setRangeText(L.token,t.selectionStart,t.selectionEnd,'end')}catch(e){t.value+=L.token}misLabel()};
 $('misAdd').onclick=()=>{
-  const t=$('misT').value.replace(/[<>]/g,'').replace(/\s+/g,' ').trim();
-  if(t.length<3){toast(T('m_empty'));return}
-  if(MIS.some(c=>c.t.toLowerCase()===t.toLowerCase()&&c.k===MD.k)){toast(T('m_dup'));return}
-  MIS.push({t,k:MD.k,lv:MD.lv,pareja:$('misP').checked});saveMis();$('misT').value='';renderMis();toast(T('m_added'));
+  const ls=linesOf($('misT').value);
+  if(!ls.length){toast(T('m_empty'));return}
+  const [n,dup]=addMany(ls.map(t=>({t,k:MD.k,lv:MD.lv,pareja:$('misP').checked})));
+  if(!n){toast(T('m_dup'));return}
+  $('misT').value='';renderMis();
+  toast((n>1?T('m_added_n',n):T('m_added'))+(dup?' · '+T('m_skipped',dup):''));
 };
-$('misList').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;MIS.splice(+b.dataset.del,1);saveMis();renderMis();toast(T('m_deleted'))};
+$('misList').onclick=e=>{
+  const d=e.target.closest('[data-del]'),ed=e.target.closest('[data-edit]');
+  if(d){MIS.splice(+d.dataset.del,1);saveMis();renderMis();toast(T('m_deleted'))}
+  if(ed){
+    // la carta vuelve al cuadro con su tipo y su nivel; se guarda al añadirla de nuevo
+    const c=MIS.splice(+ed.dataset.edit,1)[0];saveMis();
+    MD={k:c.k,lv:c.lv};$('misP').checked=!!c.pareja;$('misT').value=c.t;renderMis();
+    $('misT').focus();$('misT').scrollIntoView({block:'center',behavior:'smooth'});toast(T('m_editing'));
+  }
+};
+// guardar en archivo: en el móvil se abre el menú de compartir (WhatsApp, correo, Archivos…); si no, se descarga
+$('misExp').onclick=async()=>{
+  if(!MIS.length){toast(T('m_none'));return}
+  const name='dado-atrevido-cartas.json',body=JSON.stringify({app:'dado-atrevido',v:1,cards:MIS},null,1);
+  try{const f=new File([body],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});toast(T('m_exported'));return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'application/json'}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(T('m_exported'));
+};
+$('misImp').onclick=()=>{$('misFile').value='';$('misFile').click()};
+// vale el archivo guardado por el juego (.json) o un texto con una carta por línea, que toma el tipo y el nivel elegidos
+function importText(txt){
+  let list=null;
+  try{const j=JSON.parse(txt),arr=Array.isArray(j)?j:j&&j.cards;
+    if(Array.isArray(arr))list=arr.map(c=>typeof c==='string'?{t:c}:c).filter(c=>c&&typeof c.t==='string').map(c=>({
+      t:clean(c.t),k:c.k==='verdad'?'verdad':'reto',lv:[1,2,3,4].includes(+c.lv)?+c.lv:MD.lv,pareja:c.pareja!==false}))}catch(e){}
+  if(!list&&!/^\s*[\[{]/.test(txt))list=linesOf(txt).map(t=>({t,k:MD.k,lv:MD.lv,pareja:$('misP').checked}));
+  list=(list||[]).filter(c=>c.t.length>=3);
+  if(!list.length){toast(T('m_bad_file'));return}
+  const [n,dup]=addMany(list);renderMis();
+  toast(T('m_imported',n)+(dup?' · '+T('m_skipped',dup):''));
+}
+$('misFile').onchange=()=>{const f=$('misFile').files[0];if(!f)return;
+  if(f.size>2e6){toast(T('m_bad_file'));return}
+  f.text().then(importText,()=>toast(T('m_bad_file')))};
+let clrArm=0;
+$('misClr').onclick=()=>{
+  if(!MIS.length)return;
+  if(Date.now()-clrArm>3000){clrArm=Date.now();$('misClr').textContent=T('mis_clear_sure');setTimeout(()=>$('misClr').textContent=T('mis_clear'),3000);return}
+  clrArm=0;MIS=[];saveMis();$('misClr').textContent=T('mis_clear');renderMis();toast(T('m_cleared'));
+};
 $('scancel').onclick=()=>$('setup').hidden=true;
 $('cfg').onclick=openSetup;
 let arm=0;
@@ -921,7 +981,7 @@ document.fonts&&document.fonts.load('800 60px Outfit').then(retex).catch(()=>{})
 function start(){if(!S)openSetup();else ui();show()}
 if(TEST||lsGet(AGE))start();else{$('age').hidden=false;show()}
 $('ageOk').onclick=()=>{lsSet(AGE,true);$('age').hidden=true;start()};
-if(TEST)window.__t={get S(){return S},roll,FACES,get DECK(){return L.deck},get L(){return L},get LANG(){return LANG},get busy(){return busy},click:(a,d)=>{const b=[...$('acts').querySelectorAll('[data-a]')].find(x=>x.dataset.a===a&&(d==null||x.dataset.d==String(d)));if(b)b.click();return !!b}};
+if(TEST)window.__t={get S(){return S},importText:t=>importText(t),get MIS(){return MIS},roll,FACES,get DECK(){return L.deck},get L(){return L},get LANG(){return LANG},get busy(){return busy},click:(a,d)=>{const b=[...$('acts').querySelectorAll('[data-a]')].find(x=>x.dataset.a===a&&(d==null||x.dataset.d==String(d)));if(b)b.click();return !!b}};
 })();
 </script>
 </body>
