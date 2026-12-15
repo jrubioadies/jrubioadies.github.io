@@ -111,7 +111,7 @@
     "Embrasse le cou de {o} pendant 20 secondes.",
     "Fais une danse sensuelle pour {o} pendant 30 secondes.",
     "Fais à {o} un massage de 1 minute là où {t:il|elle} le souhaite.",
-    "Bande les yeux de {o} et embrasse-{t:le|la} à trois endroits : {t:il|elle} doit deviner où.",
+    "Bande les yeux de {o} et effleure-{t:le|la} trois fois, à chaque fois avec tes lèvres, le bout d'un doigt ou juste ton souffle, dans l'ordre que tu veux : {t:il|elle} doit deviner ce que c'était.",
     "Murmure à l'oreille de {o} ce que tu lui ferais là, maintenant.",
     "Mordille doucement le lobe de l'oreille de {o}.",
     "Assieds-toi à califourchon sur {o} jusqu'à ton prochain tour.",
@@ -141,7 +141,7 @@
     "Retire un vêtement à {o} avec les dents, sans les mains.",
     "Fais en sorte que {o} te réclame un baiser sans que tu {t:le|la} touches.",
     "Retire un vêtement à {o} très lentement, en embrassant chaque morceau de peau qui apparaît.",
-    "Les yeux bandés, devine quelle partie du corps de {o} tu embrasses : tu as trois essais.",
+    "Bande-toi les yeux et laisse {o} te guider : {t:il|elle} approche de tes lèvres trois endroits de son corps et tu dois deviner lesquels rien qu'en les embrassant, sans les mains.",
     "Parcours avec tes lèvres la ceinture du pantalon ou de la jupe de {o}, sans les mains.",
     "Assieds-toi dos à {o} sur ses genoux et laisse-{t:le|la} t'embrasser la nuque et les épaules pendant 45 secondes.",
     "Pendant 1 minute, {o} ne peut t'embrasser que là où tu guides sa bouche avec ta main.",
@@ -305,7 +305,7 @@
   ],
   "4": [
    "Duel de glace : {a} passe un glaçon sur le cou de {b} pendant 20 secondes ; si {b} frissonne ou se plaint, {a} gagne ; si {b} tient bon, {b} gagne.",
-   "Duel à l'aveugle : {b} ferme les yeux et {a} l'embrasse à trois endroits ; si {b} les devine tous les trois, {b} gagne ; sinon, {a} gagne.",
+   "Duel à l'aveugle : {b} ferme les yeux et {a} lui effleure trois fois le cou ou les bras, à chaque fois avec les lèvres, le bout d'un doigt ou juste son souffle. Si {b} devine les trois fois ce que c'était, {b} gagne ; sinon, {a} gagne.",
    "Murmures brûlants : {a} décrit à l'oreille de {b} ce qu'{s:il|elle} lui ferait ; si {b} rougit ou sourit avant 30 secondes, {a} gagne ; sinon, {b} gagne.",
    "Danse sans les mains : dansez collés pendant 30 secondes sans utiliser les mains ; le premier qui utilise ses mains a perdu."
   ]

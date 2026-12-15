@@ -111,7 +111,7 @@
     "Kiss {o}'s neck for 20 seconds.",
     "Do a sensual dance for {o} for 30 seconds.",
     "Give {o} a 1 minute massage wherever they choose.",
-    "Cover {o}'s eyes and kiss them in three places: they have to guess where.",
+    "Cover {o}'s eyes and brush them three times, each time with your lips, a fingertip or just your breath, in any order: they have to guess what it was.",
     "Whisper in {o}'s ear what you'd do to them right now.",
     "Gently bite {o}'s earlobe.",
     "Straddle {o} until your next turn.",
@@ -141,7 +141,7 @@
     "Take a piece of clothing off {o} with your teeth, no hands.",
     "Make {o} ask you for a kiss without touching them.",
     "Take off one of {o}'s clothes very slowly, kissing every bit of skin as it appears.",
-    "Blindfolded, guess which part of {o}'s body you're kissing: you get three tries.",
+    "Put on a blindfold and let {o} guide you: they bring three spots on their body to your lips and you have to guess which ones they are just by kissing them, without using your hands.",
     "Trace the waistband of {o}'s trousers or skirt with your lips, without using your hands.",
     "Sit on {o}'s lap facing away and let them kiss the back of your neck and your shoulders for 45 seconds.",
     "For 1 minute, {o} can only kiss you where you guide them with your hand.",
@@ -305,7 +305,7 @@
   ],
   "4": [
    "Ice duel: {a} runs an ice cube along {b}'s neck for 20 seconds; if {b} shivers or complains, {a} wins; if {b} holds out, {b} wins.",
-   "Blind duel: {b} closes their eyes and {a} kisses them in three places; if {b} guesses all three, {b} wins; if not, {a} wins.",
+   "Blind duel: {b} closes their eyes and {a} brushes their neck or arms three times, each time with lips, a fingertip or just breath. If {b} guesses what it was all three times, {b} wins; if not, {a} wins.",
    "Hot whispers: {a} tells {b}, in their ear, what they'd do to them; if {b} blushes or smiles within 30 seconds, {a} wins; if not, {b} wins.",
    "Hands-free dance: dance pressed together for 30 seconds without using your hands; the first to use their hands loses."
   ]

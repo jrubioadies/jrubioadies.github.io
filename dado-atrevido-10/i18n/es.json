@@ -111,7 +111,7 @@
   ],
   "4": [
    "Duelo de hielo: {a} pasa un hielo por el cuello de {b} durante 20 segundos; si {b} se estremece o se queja, gana {a}; si aguanta, gana {b}.",
-   "Duelo a ciegas: {b} cierra los ojos y {a} le da besos en tres sitios; si {b} los acierta los tres, gana {b}; si falla alguno, gana {a}.",
+   "Duelo a ciegas: {b} cierra los ojos y {a} le roza tres veces el cuello o los brazos, cada vez con los labios, con la punta de un dedo o solo con el aliento. Si {b} adivina las tres veces con qué ha sido, gana {b}; si falla alguna, gana {a}.",
    "Susurros calientes: {a} le cuenta al oído a {b} lo que le haría; si {b} se ruboriza o sonríe antes de 30 segundos, gana {a}; si no, gana {b}.",
    "Baile sin manos: bailáis pegados 30 segundos sin usar las manos; el primero que use las manos, pierde."
   ]
@@ -382,7 +382,7 @@
     "Bésale el cuello a {o} durante 20 segundos.",
     "Haz un baile sensual para {o} durante 30 segundos.",
     "Dale a {o} un masaje de un minuto donde elija.",
-    "Tapa los ojos a {o} y bésale en tres sitios: tiene que adivinar dónde.",
+    "Tápale los ojos a {o} y rózale tres veces, cada vez con los labios, con la punta de un dedo o solo con el aliento, en el orden que quieras: tiene que adivinar con qué ha sido.",
     "Susúrrale a {o} al oído lo que le harías ahora mismo.",
     "Muérdele suavemente el lóbulo de la oreja a {o}.",
     "Siéntate a horcajadas sobre {o} hasta tu próximo turno.",
@@ -412,7 +412,7 @@
     "Quítale a {o} una prenda con los dientes, sin usar las manos.",
     "Haz que {o} te pida un beso sin que tú le toques.",
     "Quítale a {o} una prenda muy despacio, besando cada trozo de piel que vaya apareciendo.",
-    "Con los ojos vendados, adivina qué parte del cuerpo de {o} estás besando: tienes tres intentos.",
+    "Véndate los ojos y deja que {o} te guíe: te acerca a los labios tres sitios de su cuerpo y tú tienes que adivinar cuáles son solo besándolos, sin usar las manos.",
     "Recorre con los labios el borde del pantalón o de la falda de {o}, sin usar las manos.",
     "Siéntate de espaldas en el regazo de {o} y deja que te bese la nuca y los hombros durante 45 segundos.",
     "Durante 1 minuto, {o} solo puede besarte donde tú le vayas llevando con la mano.",

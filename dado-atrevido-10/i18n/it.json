@@ -111,7 +111,7 @@
     "Bacia il collo di {o} per 20 secondi.",
     "Fai un ballo sensuale per {o} per 30 secondi.",
     "Fai a {o} un massaggio di 1 minuto dove preferisce.",
-    "Copri gli occhi a {o} e dai un bacio in tre punti: deve indovinare dove.",
+    "Copri gli occhi a {o} e sfiora{t:lo|la} tre volte, ogni volta con le labbra, con la punta di un dito o solo con il respiro, nell'ordine che vuoi: deve indovinare cos'era.",
     "Sussurra all'orecchio di {o} cosa {t:gli|le} faresti in questo momento.",
     "Mordi dolcemente il lobo dell'orecchio di {o}.",
     "Siediti a cavalcioni su {o} fino al tuo prossimo turno.",
@@ -141,7 +141,7 @@
     "Togli un capo a {o} con i denti, senza usare le mani.",
     "Fai in modo che {o} ti chieda un bacio senza che tu {t:lo|la} tocchi.",
     "Togli un capo a {o} molto lentamente, baciando ogni pezzetto di pelle che appare.",
-    "Con gli occhi bendati, indovina quale parte del corpo di {o} stai baciando: hai tre tentativi.",
+    "Bendati gli occhi e lascia che {o} ti guidi: avvicina alle tue labbra tre punti del suo corpo e tu devi indovinare quali sono solo baciandoli, senza usare le mani.",
     "Percorri con le labbra il bordo dei pantaloni o della gonna di {o}, senza usare le mani.",
     "Siediti di spalle sulle ginocchia di {o} e lascia che ti baci la nuca e le spalle per 45 secondi.",
     "Per 1 minuto {o} può baciarti solo dove l{t:o|a} guidi con la mano.",
@@ -305,7 +305,7 @@
   ],
   "4": [
    "Duello di ghiaccio: {a} passa un cubetto di ghiaccio sul collo di {b} per 20 secondi; se {b} rabbrividisce o si lamenta, vince {a}; se resiste, vince {b}.",
-   "Duello alla cieca: {b} chiude gli occhi e {a} dà tre baci in tre punti diversi; se {b} li indovina tutti e tre, vince {b}; se no, vince {a}.",
+   "Duello alla cieca: {b} chiude gli occhi e {a} sfiora tre volte il collo o le braccia di {b}, ogni volta con le labbra, con la punta di un dito o solo con il respiro. Se {b} indovina tutte e tre le volte cos'era, vince {b}; se sbaglia, vince {a}.",
    "Sussurri bollenti: {a} racconta all'orecchio di {b} cosa farebbe; se {b} arrossisce o sorride entro 30 secondi, vince {a}; se no, vince {b}.",
    "Ballo senza mani: ballate stretti per 30 secondi senza usare le mani; il primo che usa le mani perde."
   ]
