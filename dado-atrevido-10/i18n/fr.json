@@ -49,7 +49,11 @@
     "Quel message coquin aimerais-tu recevoir de {o} ?",
     "Qu'est-ce que {o} a de plus sexy ?",
     "Qu'enlèverais-tu en premier à {o} ?",
-    "Quel fantasme as-tu dans lequel {o} apparaît ?"
+    "Quel fantasme as-tu dans lequel {o} apparaît ?",
+    "Quel vêtement de {o} aimerais-tu lui enlever de tes propres mains ?",
+    "Quel est l'endroit le plus insolite où l'on t'ait donné un baiser ?",
+    "Qu'est-ce qui t'excite le plus quand {o} te murmure à l'oreille ?",
+    "As-tu déjà fantasmé sur {o} au travail ou dans un lieu public ? Raconte."
    ],
    "3": [
     "Quel fantasme n'as-tu jamais raconté à {o} ?",
@@ -63,7 +67,11 @@
     "Qu'aimerais-tu que {o} porte, ou ne porte pas, la prochaine fois ?",
     "Qu'as-tu le plus de mal à demander au lit ? Demande-le à {o}.",
     "Décris en trois mots ta nuit parfaite avec {o}.",
-    "Quelle est la première chose que tu ferais si tu te retrouvais {s:seul|seule} avec {o} maintenant ?"
+    "Quelle est la première chose que tu ferais si tu te retrouvais {s:seul|seule} avec {o} maintenant ?",
+    "Qu'aimerais-tu que {o} te fasse si tu avais les yeux bandés ?",
+    "Dans quels sous-vêtements aimerais-tu voir {o}… ou sans ?",
+    "Combien de temps tiendrais-tu sans embrasser {o} face à une vraie provocation ? On essaie ?",
+    "Quelle zone de ton corps te rend {s:fou|folle} quand on l'embrasse ? Montre-la à {o}."
    ],
    "4": [
     "Qu'est-ce qui t'excite le plus chez {o} sans que tu le lui aies jamais dit ?",
@@ -77,7 +85,11 @@
     "Qu'est-ce qui t'exciterait le plus : que {o} t'attache les mains ou les lui attacher toi ?",
     "Murmure à l'oreille de {o} la première chose que tu ferais si vous étiez seuls.",
     "Quel son ou quel mot de {o} te rendrait {s:fou|folle} ?",
-    "Quel est ton fantasme le plus inavouable ? Raconte-le à {o}, même à moitié."
+    "Quel est ton fantasme le plus inavouable ? Raconte-le à {o}, même à moitié.",
+    "Qu'est-ce qui t'a fait le plus d'effet dans cette partie jusqu'ici ?",
+    "Murmure à {o} ce que tu aimerais qu'il se passe à la fin du jeu.",
+    "Quelle partie du corps de {o} meurs-tu d'envie d'embrasser sans avoir encore pu ?",
+    "Quelle est la chose la plus osée que tu ferais avec {o} ce soir si personne ne vous voyait ?"
    ]
   },
   "reto": {
@@ -107,7 +119,13 @@
     "Laisse {o} t'embrasser où bon lui semble pendant 15 secondes.",
     "Fais frissonner {o} rien qu'avec ton souffle dans son cou.",
     "Embrasse le dos de {o} de haut en bas.",
-    "Pendant 1 minute, tu ne peux caresser {o} qu'avec tes lèvres."
+    "Pendant 1 minute, tu ne peux caresser {o} qu'avec tes lèvres.",
+    "Enlève les chaussures de {o} et embrasse ses chevilles en remontant jusqu'au genou.",
+    "Assieds-toi sur les genoux de {o} et embrasse-{t:le|la} pendant 30 secondes.",
+    "Défais un bouton de {o} (ou remonte un peu son haut) et embrasse la peau qui apparaît.",
+    "Murmure lentement à l'oreille de {o} quel vêtement est de trop sur {t:lui|elle} en ce moment.",
+    "Laisse {o} te mordiller le cou pendant 15 secondes.",
+    "Danse pour {o} pendant 30 secondes en enlevant un accessoire (ceinture, montre, boucles d'oreilles…) le plus sensuellement possible."
    ],
    "3": [
     "Embrasse le corps de {o} en descendant depuis le cou, jusqu'où {o} te laissera aller.",
@@ -121,7 +139,13 @@
     "Laisse {o} inventer une action pour toi : tu dois la réaliser.",
     "Allonge-toi et laisse {o} faire ce qu'{t:il|elle} veut de toi pendant 1 minute.",
     "Retire un vêtement à {o} avec les dents, sans les mains.",
-    "Fais en sorte que {o} te réclame un baiser sans que tu {t:le|la} touches."
+    "Fais en sorte que {o} te réclame un baiser sans que tu {t:le|la} touches.",
+    "Retire un vêtement à {o} très lentement, en embrassant chaque morceau de peau qui apparaît.",
+    "Les yeux bandés, devine quelle partie du corps de {o} tu embrasses : tu as trois essais.",
+    "Parcours avec tes lèvres la ceinture du pantalon ou de la jupe de {o}, sans les mains.",
+    "Assieds-toi dos à {o} sur ses genoux et laisse-{t:le|la} t'embrasser la nuque et les épaules pendant 45 secondes.",
+    "Pendant 1 minute, {o} ne peut t'embrasser que là où tu guides sa bouche avec ta main.",
+    "Enlève un vêtement devant {o} au rythme de la musique, sans détourner ton regard du sien."
    ],
    "4": [
     "Embrasse {o} pendant 1 minute entière, lentement, sans vous séparer.",
@@ -135,7 +159,13 @@
     "Murmure à l'oreille de {o}, dans les moindres détails, ce que tu lui ferais après cette partie.",
     "Pendant 1 minute, {o} décide où tu l'embrasses : tu obéis.",
     "Attache doucement les mains de {o} avec un vêtement et embrasse-{t:le|la} où tu veux pendant 30 secondes.",
-    "Mordille lentement la lèvre de {o}, puis embrasse-{t:le|la} comme si c'était la dernière fois."
+    "Mordille lentement la lèvre de {o}, puis embrasse-{t:le|la} comme si c'était la dernière fois.",
+    "Allonge-toi et laisse {o} faire glisser un glaçon de ton cou jusqu'à ton nombril, puis ses lèvres.",
+    "Glissez-vous sous une couverture pendant 1 minute : ce qui s'y passe y reste.",
+    "Embrasse {o} en remontant du nombril jusqu'au cou, très lentement, pendant 45 secondes.",
+    "Enlace {o} par derrière, embrasse son cou et caresse son ventre pendant 1 minute.",
+    "Laisse {o} choisir une partie de ton corps et l'embrasser pendant 1 minute ; tu ne peux ni bouger ni parler.",
+    "Retire un vêtement à {o} uniquement avec les dents et les lèvres, en embrassant la peau que tu découvres."
    ]
   },
   "todos": {

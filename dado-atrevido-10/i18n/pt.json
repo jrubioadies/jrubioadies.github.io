@@ -49,7 +49,11 @@
     "Que mensagem picante você gostaria de receber de {o}?",
     "O que {o} tem de mais sexy?",
     "O que você tiraria primeiro de {o}?",
-    "Que fantasia você tem em que {o} aparece?"
+    "Que fantasia você tem em que {o} aparece?",
+    "Qual peça de roupa de {o} você gostaria de tirar com as próprias mãos?",
+    "Qual foi o lugar mais estranho onde já beijaram você?",
+    "O que mais excita você quando {o} sussurra no seu ouvido?",
+    "Você já fantasiou com {o} no trabalho ou num lugar público? Conte."
    ],
    "3": [
     "Que fantasia você nunca contou a {o}?",
@@ -63,7 +67,11 @@
     "O que você gostaria que {o} vestisse, ou não, da próxima vez?",
     "O que é mais difícil para você pedir na cama? Peça agora a {o}.",
     "Descreva em três palavras a sua noite perfeita com {o}.",
-    "Qual é a primeira coisa que você faria se ficasse a sós com {o} agora?"
+    "Qual é a primeira coisa que você faria se ficasse a sós com {o} agora?",
+    "O que você gostaria que {o} fizesse com você de olhos vendados?",
+    "Com que roupa íntima você gostaria de ver {o}… ou sem ela?",
+    "Quanto tempo você aguentaria sem beijar {o} se {t:ele|ela} provocasse de verdade? Vamos testar?",
+    "Que parte do seu corpo deixa você {s:louco|louca} quando beijam? Mostre para {o}."
    ],
    "4": [
     "O que mais excita você em {o} e você nunca contou?",
@@ -77,7 +85,11 @@
     "O que excitaria mais você: {o} amarrar as suas mãos ou você amarrar as {t:dele|dela}?",
     "Sussurre no ouvido de {o} a primeira coisa que você faria se ficassem a sós.",
     "Que som ou que palavra de {o} deixaria você {s:louco|louca}?",
-    "Qual é a sua fantasia mais inconfessável? Conte a {o}, nem que seja pela metade."
+    "Qual é a sua fantasia mais inconfessável? Conte a {o}, nem que seja pela metade.",
+    "O que mais excitou você nesta partida até agora?",
+    "Conte no ouvido de {o} o que você gostaria que acontecesse quando o jogo acabar.",
+    "Que parte do corpo de {o} você está morrendo de vontade de beijar e ainda não conseguiu?",
+    "Qual é a coisa mais ousada que você faria com {o} esta noite se ninguém visse?"
    ]
   },
   "reto": {
@@ -107,7 +119,13 @@
     "Deixe {o} beijar você onde quiser por 15 segundos.",
     "Faça {o} se arrepiar só com a sua respiração no pescoço.",
     "Beije as costas de {o} de cima a baixo.",
-    "Durante 1 minuto, você só pode acariciar {o} com os lábios."
+    "Durante 1 minuto, você só pode acariciar {o} com os lábios.",
+    "Tire os sapatos de {o} e beije os tornozelos {t:dele|dela}, subindo até o joelho.",
+    "Sente no colo de {o} e dê um beijo de 30 segundos.",
+    "Abra um botão de {o} (ou levante um pouco a blusa {t:dele|dela}) e beije a pele que aparecer.",
+    "Sussurre bem devagar no ouvido de {o} qual peça de roupa {t:dele|dela} está sobrando agora.",
+    "Deixe {o} morder de leve o seu pescoço durante 15 segundos.",
+    "Dance para {o} durante 30 segundos tirando um acessório (cinto, relógio, brincos…) do jeito mais sexy que souber."
    ],
    "3": [
     "Beije o corpo de {o} descendo a partir do pescoço, até onde {o} deixar.",
@@ -121,7 +139,13 @@
     "Deixe {o} inventar um desafio para você: tem de cumprir.",
     "Deite e deixe {o} fazer o que quiser com você durante 1 minuto.",
     "Tire uma peça de roupa de {o} com os dentes, sem usar as mãos.",
-    "Faça {o} pedir um beijo sem que você encoste."
+    "Faça {o} pedir um beijo sem que você encoste.",
+    "Tire uma peça de roupa de {o} bem devagar, beijando cada pedaço de pele que for aparecendo.",
+    "De olhos vendados, adivinhe que parte do corpo de {o} você está beijando: são três tentativas.",
+    "Percorra com os lábios o cós da calça ou da saia de {o}, sem usar as mãos.",
+    "Sente de costas no colo de {o} e deixe {t:ele|ela} beijar a sua nuca e os seus ombros durante 45 segundos.",
+    "Durante 1 minuto, {o} só pode beijar você onde você for guiando com a mão.",
+    "Tire uma peça de roupa na frente de {o} no ritmo da música, sem parar de olhar nos olhos {t:dele|dela}."
    ],
    "4": [
     "Beije {o} durante 1 minuto inteiro, devagar, sem se afastar.",
@@ -135,7 +159,13 @@
     "Sussurre no ouvido de {o}, com todos os detalhes, o que você faria depois desta partida.",
     "Durante 1 minuto, {o} decide onde você beija: você obedece.",
     "Amarre de leve as mãos de {o} com uma peça de roupa e beije onde quiser durante 30 segundos.",
-    "Morda devagar o lábio de {o} e depois beije como se fosse a última vez."
+    "Morda devagar o lábio de {o} e depois beije como se fosse a última vez.",
+    "Deite e deixe {o} passar um gelo do seu pescoço até o umbigo, e depois os lábios.",
+    "Fiquem debaixo de uma manta durante 1 minuto: o que acontecer ali, fica ali.",
+    "Beije {o} subindo do umbigo até o pescoço, bem devagar, durante 45 segundos.",
+    "Abrace {o} por trás, beije o pescoço {t:dele|dela} e acaricie a barriga {t:dele|dela} durante 1 minuto.",
+    "Deixe {o} escolher uma parte do seu corpo e beijar durante 1 minuto; você não pode se mexer nem falar.",
+    "Tire uma peça de roupa de {o} só com os dentes e os lábios, beijando a pele que for aparecendo."
    ]
   },
   "todos": {

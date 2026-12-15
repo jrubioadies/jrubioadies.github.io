@@ -85,6 +85,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .card{background:var(--card);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 0 var(--line);position:relative;overflow:hidden;min-height:120px}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--k,var(--line))}
 .card .tag{font:800 12px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--k)}
+.khead{display:flex;align-items:center;gap:10px}
+.khead img{height:52px;width:auto;flex:none}
 .card p{margin:0;font:400 24px/1.25 var(--display);text-wrap:balance}
 .card p.empty{color:var(--muted);font-size:20px}
 .card .sub{font:400 13.5px/1.45 var(--body);color:var(--muted)}
@@ -449,6 +451,81 @@ function initDie(){
   };
   return {ren,scene,cam,mesh,sh,target,T,anim:null};
 }
+// ---------- figuras de las caras: hombre (h) y mujer (m) en pictograma, haciendo lo que dice la cara ----------
+// cada figura es una lista de formas; se pintan dos veces: primero el contorno oscuro y encima el color
+function person(cx,base,H,sex,o={}){
+  const s=[],r=H*.1,hy=base-H+r,neck=hy+r*1.15,sh=sex==='h'?H*.19:H*.155,dir=o.dir||0;
+  const kneel=o.kneel?H*.22:0,hip=base-H*.46+kneel*.4;
+  if(sex==='m')s.push({c:[cx+dir*r*.15,hy+r*.25,r*1.28]},{p:[[cx-r*1.22,hy+r*.2],[cx+r*1.22,hy+r*.2],[cx+r*1.05,neck+H*.09],[cx-r*1.05,neck+H*.09]]});
+  s.push({c:[cx,hy,r]});
+  const by=neck+H*.03;
+  if(sex==='h'){
+    s.push({p:[[cx-sh,by],[cx+sh,by],[cx+H*.13,hip],[cx-H*.13,hip]],j:1});
+    const leg=base-kneel;
+    s.push({l:[[cx-H*.075,hip],[cx-H*.085,leg]],w:H*.1},{l:[[cx+H*.075,hip],[cx+H*.085,leg]],w:H*.1});
+  }else{
+    const w=base-H*.33+kneel*.5;
+    s.push({p:[[cx-sh,by],[cx+sh,by],[cx+H*.085,w-H*.12],[cx+H*.2,w+H*.02],[cx-H*.2,w+H*.02],[cx-H*.085,w-H*.12]],j:1});
+    s.push({l:[[cx-H*.06,w],[cx-H*.07,base-kneel]],w:H*.075},{l:[[cx+H*.06,w],[cx+H*.07,base-kneel]],w:H*.075});
+  }
+  // brazos: ángulo en grados desde abajo (0 = caído, 90 = horizontal hacia fuera, 180 = arriba)
+  const arm=(side,a,len=H*.36)=>{const x0=cx+side*sh*.92,y0=by+H*.025,rad=a*Math.PI/180;
+    const x1=x0+side*Math.sin(rad)*len,y1=y0+Math.cos(rad)*len;s.push({l:[[x0,y0],[x1,y1]],w:H*(sex==='h'?.085:.07)});return [x1,y1]};
+  s.hand={l:arm(-1,o.l??12),r:arm(1,o.r??12)};
+  s.head=[cx,hy,r];
+  return s;
+}
+const FIG={
+  verdad(){const a=person(216,250,118,'h',{r:20}),b=person(296,250,112,'m',{l:20});
+    return [a,b,[{b:[256,128,26]},{t:['?',256,129,34]}]]},
+  reto(){const a=person(222,250,118,'m',{r:120,l:15}),b=person(300,250,112,'h',{l:160,r:10});
+    return [a,b,[{t:['!',256,142,46]}]]},
+  prenda(){const a=person(256,252,124,'m',{l:168,r:168});const [x,y,r]=a.head;
+    return [a,[{sh:[x,y-r-14,22,0,'#fff']}]]},
+  desnuda(){const a=person(214,250,118,'h',{r:105}),b=person(298,250,112,'m',{l:20,r:15});const [x,y]=a.hand.r;
+    return [a,b,[{sh:[x+14,y+6,19,20,'#ff9ecf']}]]},
+  caricia(){const a=person(232,250,118,'h',{r:75,l:12}),b=person(282,250,112,'m',{l:70,r:12,dir:-1});
+    return [b,a,[{hrt:[257,140,15]}]]},
+  duelo(){const a=person(208,250,118,'h',{r:95}),b=person(304,250,112,'m',{l:95});
+    return [a,b,[{bolt:[256,170,26]}]]},
+  mandas(){const a=person(232,250,124,'m',{r:100,l:15}),b=person(300,250,96,'h',{kneel:1,l:12,r:20});const [x,y,r]=a.head;
+    return [b,a,[{cr:[x,y-r-10,r*1.15]}]]},
+  comodin(){const a=person(256,252,124,'h',{l:150,r:150});
+    return [a,[{st:[256,118,18]},{st:[206,160,10]},{st:[306,160,10]}]]},
+  brindis(){const a=person(218,250,118,'h',{r:150}),b=person(294,250,112,'m',{l:150});
+    return [a,b,[{gl:[a.hand.r[0]+4,a.hand.r[1]-12,-14]},{gl:[b.hand.l[0]-4,b.hand.l[1]-12,14]},{st:[256,122,9]}]]},
+  todos(){return [person(196,252,100,'m',{r:80,l:12}),person(236,252,104,'h',{l:80,r:80}),person(276,252,100,'m',{l:80,r:80}),person(316,252,104,'h',{l:80,r:12})]}
+};
+function drawShapes(g,groups,col,ol){
+  const pass=out=>groups.forEach(gr=>gr.forEach(s=>{
+    g.beginPath();g.lineJoin='round';g.lineCap='round';
+    const lw=out?7:0;
+    if(s.c){g.arc(s.c[0],s.c[1],s.c[2],0,7);fs(out,lw)}
+    else if(s.p){s.p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();fs(out,lw)}
+    else if(s.l){g.moveTo(...s.l[0]);g.lineTo(...s.l[1]);g.lineWidth=s.w+(out?7:0);g.strokeStyle=out?ol:col;g.stroke()}
+    else if(s.b){const [x,y,r]=s.b;g.ellipse(x,y,r*1.25,r,0,0,7);g.moveTo(x-6,y+r*.8);g.lineTo(x-14,y+r*1.5);g.lineTo(x+4,y+r*.9);fs(out,lw,'#fff')}
+    else if(s.t){if(!out){g.fillStyle=s.t[0]==='?'?ol:col;g.font=`900 ${s.t[3]}px Outfit, system-ui, sans-serif`;g.textAlign='center';g.textBaseline='middle';
+      if(s.t[0]==='!'){g.lineWidth=7;g.strokeStyle=ol;g.strokeText('!',s.t[1],s.t[2])}g.fillText(s.t[0],s.t[1],s.t[2])}}
+    else if(s.sh){const [x,y,z,a,sc]=s.sh;g.save();g.translate(x,y);g.rotate(a*Math.PI/180);const k=z/20;
+      [[-20,-14],[-8,-18],[0,-13],[8,-18],[20,-14],[26,-2],[16,2],[14,18],[-14,18],[-16,2],[-26,-2]].forEach(([px,py],i)=>i?g.lineTo(px*k,py*k):g.moveTo(px*k,py*k));
+      g.closePath();g.restore();fs(out,lw,sc)}
+    else if(s.hrt){const [x,y,r]=s.hrt;g.moveTo(x,y+r*.9);g.bezierCurveTo(x-r*1.6,y-r*.2,x-r*.7,y-r*1.4,x,y-r*.45);g.bezierCurveTo(x+r*.7,y-r*1.4,x+r*1.6,y-r*.2,x,y+r*.9);fs(out,lw,'#ff5d73')}
+    else if(s.bolt){const [x,y,z]=s.bolt,k=z/26;[[4,-30],[-12,2],[0,2],[-6,30],[12,-4],[0,-4]].forEach(([px,py],i)=>i?g.lineTo(x+px*k,y+py*k):g.moveTo(x+px*k,y+py*k));g.closePath();fs(out,lw,'#ffd166')}
+    else if(s.cr){const [x,y,r]=s.cr;[[-1,.5],[-1,-.45],[-.5,0],[0,-.7],[.5,0],[1,-.45],[1,.5]].forEach(([px,py],i)=>i?g.lineTo(x+px*r,y+py*r):g.moveTo(x+px*r,y+py*r));g.closePath();fs(out,lw,'#ffd166')}
+    else if(s.st){const [x,y,r]=s.st;for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();fs(out,lw,'#ffd166')}
+    else if(s.gl){const [x,y,a]=s.gl;g.save();g.translate(x,y);g.rotate(a*Math.PI/180);g.scale(1.45,1.45);g.moveTo(-9,-14);g.lineTo(9,-14);g.lineTo(4,2);g.lineTo(1,2);g.lineTo(1,12);g.lineTo(6,14);g.lineTo(-6,14);g.lineTo(-1,12);g.lineTo(-1,2);g.lineTo(-4,2);g.closePath();g.restore();fs(out,lw,'#ffd166')}
+  }));
+  function fs(out,lw,c){if(out){g.lineWidth=lw;g.strokeStyle=ol;g.stroke()}else{g.fillStyle=c||col;g.fill()}}
+  pass(true);pass(false);
+}
+// la misma escena en pequeño, sin fondo, para la cabecera de la carta
+const FIGIMG={};
+function figURL(kind){
+  const key=kind+'|'+LANG;if(FIGIMG[key])return FIGIMG[key];
+  const c=document.createElement('canvas');c.width=230;c.height=180;const g=c.getContext('2d');
+  g.translate(-141,-90);drawShapes(g,FIG[kind](),HEX[kind],'#3a0612');
+  return FIGIMG[key]=c.toDataURL();
+}
 function faceTex(kind,t){
   const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
   const gr=g.createRadialGradient(200,170,40,256,256,380);gr.addColorStop(0,'#a8223f');gr.addColorStop(.6,'#7d1530');gr.addColorStop(1,'#4c0a1b');
@@ -457,14 +534,15 @@ function faceTex(kind,t){
   g.fillStyle=HEX[kind];g.textAlign='center';g.textBaseline='middle';
   // el texto se ajusta al ancho de la cara (unos 190 px en la textura) y "Tú mandas" va en dos líneas
   const lines=w.toUpperCase().split(/ |(?<=-)/),fam='Outfit, system-ui, sans-serif';
-  let fs=64;g.font=`800 ${fs}px ${fam}`;
-  const wid=Math.max(...lines.map(l=>g.measureText(l).width));if(wid>190)fs=Math.floor(fs*190/wid);
+  // arriba, en la parte estrecha del cometa, la escena con las figuras; el nombre, debajo
+  g.save();g.translate(x-256,y-289);g.translate(256,252);g.scale(.8,.8);g.translate(-256,-252);drawShapes(g,FIG[kind](),HEX[kind],'#3a0612');g.restore();
+  let fs=lines.length>1?33:50;g.font=`800 ${fs}px ${fam}`;
+  const wid=Math.max(...lines.map(l=>g.measureText(l).width));if(wid>200)fs=Math.floor(fs*200/wid);
   g.font=`800 ${fs}px ${fam}`;g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=8;g.shadowOffsetY=3;
-  const lh=fs*1.02,y0=y-(lines.length-1)*lh/2;
+  const lh=fs*1.0,y0=y+(lines.length>1?16:10)-(lines.length-1)*lh/2;
   g.lineJoin='round';g.lineWidth=fs*.16;g.strokeStyle='#3a0612';
   lines.forEach((l,i)=>g.strokeText(l,x,y0+i*lh));g.shadowColor='transparent';
   lines.forEach((l,i)=>g.fillText(l,x,y0+i*lh));
-  g.shadowBlur=0;g.beginPath();g.arc(x,y0-fs*.95,8,0,7);g.fill();
   const tx=new THREE.CanvasTexture(c);tx.anisotropy=4;tx.__t=t;return tx;
 }
 function drawDie(){if(R)R.ren.render(R.scene,R.cam)}
@@ -506,7 +584,7 @@ function ui(){
   const card=$('card');
   if(!c){card.style.setProperty('--k','var(--line)');card.innerHTML=`<p class="empty">${T('empty',esc(name(p)))}</p>${S.left.every(x=>x<=0)?`<span class="sub">${esc(T('all_naked'))}</span>`:''}`;btns([]);return}
   card.style.setProperty('--k',c.rolling?'var(--line)':HEX[c.kind]);
-  card.innerHTML=`<span class="tag">${c.rolling?T('rolling'):esc(c.tag||L.lab[c.kind])}</span><p>${esc(gram(c.text,c.who,c.o))}</p>${c.sub?`<span class="sub">${esc(c.sub)}</span>`:''}`+timerHTML(c);
+  card.innerHTML=`<div class="khead">${c.rolling?'':`<img src="${figURL(c.kind)}" alt="">`}<span class="tag">${c.rolling?T('rolling'):esc(c.tag||L.lab[c.kind])}</span></div><p>${esc(gram(c.text,c.who,c.o))}</p>${c.sub?`<span class="sub">${esc(c.sub)}</span>`:''}`+timerHTML(c);
   if(c.rolling){btns([]);return}
   const w=c.who;
   const other=!c.changed&&(['verdad','reto','caricia'].includes(c.kind)||(c.kind==='todos'&&c.step==='ok'))?[[T('other'),'other','ghost']]:[];
@@ -981,7 +1059,7 @@ document.fonts&&document.fonts.load('800 60px Outfit').then(retex).catch(()=>{})
 function start(){if(!S)openSetup();else ui();show()}
 if(TEST||lsGet(AGE))start();else{$('age').hidden=false;show()}
 $('ageOk').onclick=()=>{lsSet(AGE,true);$('age').hidden=true;start()};
-if(TEST)window.__t={get S(){return S},importText:t=>importText(t),get MIS(){return MIS},roll,FACES,get DECK(){return L.deck},get L(){return L},get LANG(){return LANG},get busy(){return busy},click:(a,d)=>{const b=[...$('acts').querySelectorAll('[data-a]')].find(x=>x.dataset.a===a&&(d==null||x.dataset.d==String(d)));if(b)b.click();return !!b}};
+if(TEST)window.__t={tex:k=>faceTex(k,[.5,1-289/512]).image,get S(){return S},importText:t=>importText(t),get MIS(){return MIS},roll,FACES,get DECK(){return L.deck},get L(){return L},get LANG(){return LANG},get busy(){return busy},click:(a,d)=>{const b=[...$('acts').querySelectorAll('[data-a]')].find(x=>x.dataset.a===a&&(d==null||x.dataset.d==String(d)));if(b)b.click();return !!b}};
 })();
 </script>
 </body>

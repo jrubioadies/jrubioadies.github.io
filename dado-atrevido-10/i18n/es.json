@@ -320,7 +320,11 @@
     "¿Qué mensaje picante te gustaría recibir de {o}?",
     "¿Qué es lo más sexy que tiene {o}?",
     "¿Qué le quitarías primero a {o}?",
-    "¿Qué fantasía tienes en la que salga {o}?"
+    "¿Qué fantasía tienes en la que salga {o}?",
+    "¿Qué prenda de {o} te gustaría quitarle con tus propias manos?",
+    "¿Cuál es el sitio más raro en el que te han besado?",
+    "¿Qué es lo que más te pone de que {o} te susurre al oído?",
+    "¿Has fantaseado alguna vez con {o} en el trabajo o en un sitio público? Cuéntalo."
    ],
    "3": [
     "¿Qué fantasía no le has contado nunca a {o}?",
@@ -334,7 +338,11 @@
     "¿Qué te gustaría que {o} llevara puesto, o no, la próxima vez?",
     "¿Qué es lo que más te cuesta pedir en la cama? Pídeselo a {o}.",
     "Describe en tres palabras cómo sería tu noche perfecta con {o}.",
-    "¿Qué es lo primero que harías si te quedaras a solas con {o} ahora?"
+    "¿Qué es lo primero que harías si te quedaras a solas con {o} ahora?",
+    "¿Qué te gustaría que {o} te hiciera si tuvieras los ojos vendados?",
+    "¿Qué ropa interior te gustaría verle puesta a {o}… o quitada?",
+    "¿Cuánto aguantarías sin besar a {o} si te provocara en serio? ¿Lo probamos?",
+    "¿Qué zona de tu cuerpo te vuelve {s:loco|loca} cuando te la besan? Señálasela a {o}."
    ],
    "4": [
     "¿Qué es lo que más te excita de {o} y nunca le has dicho?",
@@ -348,7 +356,11 @@
     "¿Qué te pondría más: que {o} te atara las manos o atárselas tú?",
     "Susúrrale a {o} al oído qué es lo primero que harías si os quedarais a solas.",
     "¿Qué sonido o qué palabra de {o} te volvería {s:loco|loca}?",
-    "¿Cuál es tu fantasía más inconfesable? Cuéntasela a {o}, aunque sea a medias."
+    "¿Cuál es tu fantasía más inconfesable? Cuéntasela a {o}, aunque sea a medias.",
+    "¿Qué es lo que más te ha excitado de esta partida hasta ahora?",
+    "Cuéntale a {o} al oído qué te gustaría que pasara cuando acabe el juego.",
+    "¿Qué parte del cuerpo de {o} te mueres por besar y todavía no has podido?",
+    "¿Qué es lo más atrevido que harías con {o} esta noche si nadie os viera?"
    ]
   },
   "reto": {
@@ -378,7 +390,13 @@
     "Deja que {o} te bese donde quiera durante 15 segundos.",
     "Haz que {o} se estremezca solo con tu aliento en el cuello.",
     "Bésale a {o} la espalda de arriba abajo.",
-    "Durante un minuto, solo puedes acariciar a {o} con los labios."
+    "Durante un minuto, solo puedes acariciar a {o} con los labios.",
+    "Quítale los zapatos a {o} y bésale los tobillos, subiendo hasta la rodilla.",
+    "Siéntate en las rodillas de {o} y bésale durante 30 segundos.",
+    "Desabróchale un botón a {o} (o súbele un poco la camiseta) y besa la piel que asome.",
+    "Susúrrale a {o} al oído, muy despacio, qué prenda suya te sobra ahora mismo.",
+    "Deja que {o} te muerda suavemente el cuello durante 15 segundos.",
+    "Baila para {o} durante 30 segundos mientras te quitas un complemento (cinturón, reloj, pendientes…) de la forma más sexy que sepas."
    ],
    "3": [
     "Bésale a {o} el cuerpo bajando desde el cuello, hasta donde {o} te deje.",
@@ -392,7 +410,13 @@
     "Deja que {o} invente un reto para ti: tienes que cumplirlo.",
     "Túmbate y deja que {o} haga contigo lo que quiera durante un minuto.",
     "Quítale a {o} una prenda con los dientes, sin usar las manos.",
-    "Haz que {o} te pida un beso sin que tú le toques."
+    "Haz que {o} te pida un beso sin que tú le toques.",
+    "Quítale a {o} una prenda muy despacio, besando cada trozo de piel que vaya apareciendo.",
+    "Con los ojos vendados, adivina qué parte del cuerpo de {o} estás besando: tienes tres intentos.",
+    "Recorre con los labios el borde del pantalón o de la falda de {o}, sin usar las manos.",
+    "Siéntate de espaldas en el regazo de {o} y deja que te bese la nuca y los hombros durante 45 segundos.",
+    "Durante 1 minuto, {o} solo puede besarte donde tú le vayas llevando con la mano.",
+    "Quítate una prenda delante de {o} al ritmo de la música, sin dejar de mirarle a los ojos."
    ],
    "4": [
     "Besa a {o} durante un minuto entero, despacio, sin separaros.",
@@ -406,7 +430,13 @@
     "Susúrrale a {o} al oído, con todo detalle, lo que le harías después de esta partida.",
     "Durante un minuto, {o} decide dónde quiere que le beses: tú obedeces.",
     "Átale suavemente las manos a {o} con una prenda y bésale donde quieras durante 30 segundos.",
-    "Muérdele despacio el labio a {o} y después bésale como si fuera la última vez."
+    "Muérdele despacio el labio a {o} y después bésale como si fuera la última vez.",
+    "Túmbate y deja que {o} te recorra con un hielo desde el cuello hasta el ombligo, y después con los labios.",
+    "Meteos bajo una manta durante 1 minuto: lo que pase ahí, ahí se queda.",
+    "Besa a {o} subiendo desde el ombligo hasta el cuello, muy despacio, durante 45 segundos.",
+    "Abraza a {o} por detrás, bésale el cuello y acaríciale el vientre durante 1 minuto.",
+    "Deja que {o} elija una parte de tu cuerpo y la bese durante 1 minuto; tú no puedes moverte ni hablar.",
+    "Quítale a {o} una prenda solo con los dientes y los labios, besando la piel que vayas descubriendo."
    ]
   },
   "todos": {

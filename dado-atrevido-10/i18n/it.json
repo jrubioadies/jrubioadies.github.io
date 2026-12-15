@@ -49,7 +49,11 @@
     "Che messaggio piccante ti piacerebbe ricevere da {o}?",
     "Qual è la cosa più sexy di {o}?",
     "Cosa toglieresti per prima cosa a {o}?",
-    "Che fantasia hai in cui compare {o}?"
+    "Che fantasia hai in cui compare {o}?",
+    "Quale capo di {o} vorresti togliere con le tue mani?",
+    "Qual è il posto più strano in cui hai ricevuto un bacio?",
+    "Cosa ti eccita di più quando {o} ti sussurra all'orecchio?",
+    "Hai mai fantasticato su {o} al lavoro o in un luogo pubblico? Racconta."
    ],
    "3": [
     "Quale fantasia non hai mai raccontato a {o}?",
@@ -63,7 +67,11 @@
     "Cosa vorresti che {o} indossasse, o non indossasse, la prossima volta?",
     "Cosa fai più fatica a chiedere a letto? Chiedilo a {o}.",
     "Descrivi in tre parole la tua notte perfetta con {o}.",
-    "Qual è la prima cosa che faresti se rimanessi da {s:solo|sola} con {o} adesso?"
+    "Qual è la prima cosa che faresti se rimanessi da {s:solo|sola} con {o} adesso?",
+    "Cosa vorresti che {o} ti facesse se avessi gli occhi bendati?",
+    "Con che intimo vorresti vedere {o}… o senza?",
+    "Quanto resisteresti senza baciare {o} se ti provocasse sul serio? Proviamo?",
+    "Quale zona del tuo corpo ti fa impazzire quando te la baciano? Indicala a {o}."
    ],
    "4": [
     "Cosa ti eccita di più di {o} e non gliel'hai mai detto?",
@@ -77,7 +85,11 @@
     "Cosa ti ecciterebbe di più: che {o} ti legasse le mani o legargliele tu?",
     "Sussurra all'orecchio di {o} la prima cosa che faresti se foste da soli.",
     "Quale suono o quale parola di {o} ti farebbe impazzire?",
-    "Qual è la tua fantasia più inconfessabile? Raccontala a {o}, anche solo a metà."
+    "Qual è la tua fantasia più inconfessabile? Raccontala a {o}, anche solo a metà.",
+    "Cosa ti ha eccitato di più in questa partita finora?",
+    "Sussurra a {o} cosa vorresti che succedesse quando finisce il gioco.",
+    "Quale parte del corpo di {o} muori dalla voglia di baciare e non hai ancora potuto?",
+    "Qual è la cosa più audace che faresti con {o} stanotte se nessuno vi vedesse?"
    ]
   },
   "reto": {
@@ -107,7 +119,13 @@
     "Lascia che {o} ti baci dove vuole per 15 secondi.",
     "Fai venire i brividi a {o} solo con il tuo respiro sul collo.",
     "Bacia la schiena di {o} dall'alto in basso.",
-    "Per 1 minuto puoi accarezzare {o} solo con le labbra."
+    "Per 1 minuto puoi accarezzare {o} solo con le labbra.",
+    "Togli le scarpe a {o} e bacia{t:gli|le} le caviglie salendo fino al ginocchio.",
+    "Siediti sulle ginocchia di {o} e bacia{t:lo|la} per 30 secondi.",
+    "Slaccia un bottone a {o} (o solleva{t:gli|le} un po' la maglietta) e bacia la pelle che appare.",
+    "Sussurra piano all'orecchio di {o} quale capo {t:gli|le} sta di troppo in questo momento.",
+    "Lascia che {o} ti morda dolcemente il collo per 15 secondi.",
+    "Balla per {o} per 30 secondi togliendoti un accessorio (cintura, orologio, orecchini…) nel modo più sexy possibile."
    ],
    "3": [
     "Bacia il corpo di {o} scendendo dal collo, fin dove {o} te lo permette.",
@@ -121,7 +139,13 @@
     "Lascia che {o} inventi un obbligo per te: devi farlo.",
     "Sdraiati e lascia che {o} faccia di te quello che vuole per 1 minuto.",
     "Togli un capo a {o} con i denti, senza usare le mani.",
-    "Fai in modo che {o} ti chieda un bacio senza che tu {t:lo|la} tocchi."
+    "Fai in modo che {o} ti chieda un bacio senza che tu {t:lo|la} tocchi.",
+    "Togli un capo a {o} molto lentamente, baciando ogni pezzetto di pelle che appare.",
+    "Con gli occhi bendati, indovina quale parte del corpo di {o} stai baciando: hai tre tentativi.",
+    "Percorri con le labbra il bordo dei pantaloni o della gonna di {o}, senza usare le mani.",
+    "Siediti di spalle sulle ginocchia di {o} e lascia che ti baci la nuca e le spalle per 45 secondi.",
+    "Per 1 minuto {o} può baciarti solo dove l{t:o|a} guidi con la mano.",
+    "Togliti un capo davanti a {o} a ritmo di musica, senza smettere di guardar{t:lo|la} negli occhi."
    ],
    "4": [
     "Bacia {o} per 1 minuto intero, piano, senza staccarvi.",
@@ -135,7 +159,13 @@
     "Sussurra all'orecchio di {o}, nei minimi dettagli, cosa {t:gli|le} faresti dopo questa partita.",
     "Per 1 minuto {o} decide dove baciar{t:lo|la}: tu obbedisci.",
     "Lega delicatamente le mani a {o} con un capo e bacia{t:lo|la} dove vuoi per 30 secondi.",
-    "Mordi piano il labbro di {o} e poi bacia{t:lo|la} come se fosse l'ultima volta."
+    "Mordi piano il labbro di {o} e poi bacia{t:lo|la} come se fosse l'ultima volta.",
+    "Sdraiati e lascia che {o} ti passi un cubetto di ghiaccio dal collo all'ombelico, e poi le labbra.",
+    "Mettetevi sotto una coperta per 1 minuto: quello che succede lì, resta lì.",
+    "Bacia {o} salendo dall'ombelico fino al collo, molto piano, per 45 secondi.",
+    "Abbraccia {o} da dietro, bacia{t:gli|le} il collo e accarezza{t:gli|le} la pancia per 1 minuto.",
+    "Lascia che {o} scelga una parte del tuo corpo e la baci per 1 minuto; tu non puoi muoverti né parlare.",
+    "Togli un capo a {o} solo con i denti e le labbra, baciando la pelle che scopri."
    ]
   },
   "todos": {

@@ -49,7 +49,11 @@
     "What naughty message would you like to get from {o}?",
     "What's the sexiest thing about {o}?",
     "What would you take off {o} first?",
-    "What fantasy do you have that features {o}?"
+    "What fantasy do you have that features {o}?",
+    "Which of {o}'s clothes would you like to take off with your own hands?",
+    "What's the strangest place you've ever been kissed?",
+    "What turns you on most about {o} whispering in your ear?",
+    "Have you ever fantasised about {o} at work or in a public place? Tell us."
    ],
    "3": [
     "What fantasy have you never told {o}?",
@@ -63,7 +67,11 @@
     "What would you like {o} to wear, or not wear, next time?",
     "What do you find hardest to ask for in bed? Ask {o} for it.",
     "Describe your perfect night with {o} in three words.",
-    "What's the first thing you'd do if you were alone with {o} right now?"
+    "What's the first thing you'd do if you were alone with {o} right now?",
+    "What would you like {o} to do to you if you were blindfolded?",
+    "What underwear would you like to see {o} in… or out of?",
+    "How long could you resist kissing {o} if they really teased you? Shall we test it?",
+    "Which part of your body drives you wild when it's kissed? Point it out to {o}."
    ],
    "4": [
     "What turns you on most about {o} that you've never told them?",
@@ -77,7 +85,11 @@
     "What would turn you on more: {o} tying your hands, or you tying theirs?",
     "Whisper in {o}'s ear the first thing you'd do if you were alone together.",
     "What sound or word from {o} would drive you wild?",
-    "What's your most unspeakable fantasy? Tell {o}, even if only half of it."
+    "What's your most unspeakable fantasy? Tell {o}, even if only half of it.",
+    "What has turned you on most in this game so far?",
+    "Whisper to {o} what you'd like to happen when the game is over.",
+    "Which part of {o}'s body are you dying to kiss that you haven't yet?",
+    "What's the boldest thing you'd do with {o} tonight if nobody could see you?"
    ]
   },
   "reto": {
@@ -107,7 +119,13 @@
     "Let {o} kiss you wherever they like for 15 seconds.",
     "Make {o} shiver using only your breath on their neck.",
     "Kiss {o}'s back from top to bottom.",
-    "For 1 minute, you may only touch {o} with your lips."
+    "For 1 minute, you may only touch {o} with your lips.",
+    "Take off {o}'s shoes and kiss their ankles, working up to the knee.",
+    "Sit on {o}'s lap and kiss them for 30 seconds.",
+    "Undo one of {o}'s buttons (or lift their top a little) and kiss the skin that shows.",
+    "Whisper slowly in {o}'s ear which of their clothes is in the way right now.",
+    "Let {o} gently bite your neck for 15 seconds.",
+    "Dance for {o} for 30 seconds while taking off an accessory (belt, watch, earrings…) as sexily as you can."
    ],
    "3": [
     "Kiss {o}'s body, working down from the neck, as far as {o} lets you.",
@@ -121,7 +139,13 @@
     "Let {o} invent a dare for you: you have to do it.",
     "Lie down and let {o} do whatever they want with you for 1 minute.",
     "Take a piece of clothing off {o} with your teeth, no hands.",
-    "Make {o} ask you for a kiss without touching them."
+    "Make {o} ask you for a kiss without touching them.",
+    "Take off one of {o}'s clothes very slowly, kissing every bit of skin as it appears.",
+    "Blindfolded, guess which part of {o}'s body you're kissing: you get three tries.",
+    "Trace the waistband of {o}'s trousers or skirt with your lips, without using your hands.",
+    "Sit on {o}'s lap facing away and let them kiss the back of your neck and your shoulders for 45 seconds.",
+    "For 1 minute, {o} can only kiss you where you guide them with your hand.",
+    "Take off a piece of clothing in front of {o} to the music, never breaking eye contact."
    ],
    "4": [
     "Kiss {o} for 1 whole minute, slowly, without pulling apart.",
@@ -135,7 +159,13 @@
     "Whisper in {o}'s ear, in full detail, what you'd do to them after this game.",
     "For 1 minute, {o} decides where you kiss them: you obey.",
     "Gently tie {o}'s hands with a piece of clothing and kiss them wherever you like for 30 seconds.",
-    "Slowly bite {o}'s lip, then kiss them like it's the last time."
+    "Slowly bite {o}'s lip, then kiss them like it's the last time.",
+    "Lie down and let {o} trace an ice cube from your neck to your navel, then follow it with their lips.",
+    "Get under a blanket together for 1 minute: what happens there stays there.",
+    "Kiss {o} from the navel up to the neck, very slowly, for 45 seconds.",
+    "Hug {o} from behind, kiss their neck and stroke their belly for 1 minute.",
+    "Let {o} choose a part of your body and kiss it for 1 minute; you can't move or speak.",
+    "Take off one of {o}'s clothes using only your teeth and lips, kissing the skin you uncover."
    ]
   },
   "todos": {
